@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+build/
+.env*.local
+# مفتاح 21st: لا يُرفع
+.mcp.json
+gallery3d_v11_befor style.zip
+gallery3d-v11.zip
