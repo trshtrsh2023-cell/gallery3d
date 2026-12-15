@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 import Head from 'next/head';
 import EntryAuth from '../components/EntryAuth';
+import PrismBackdrop from '../components/PrismBackdrop';
 import { FONTS_CSS_HREF, createObjectMesh, normalizeObjects, normalizeLighting, buildDefaultObjects, objectBox } from '../lib/galleryObjects';
 import { detectQuality, createGraphics } from '../lib/galleryGraphics';
 import { DEFAULT_FRAMES, FRAME_STYLE, ROOM_WALLS, normalizeFrames, normalizeWalls, assignPhotosToFrames, prepareDisplayTexture, fitImage, makeEmptyFrameTexture } from '../lib/galleryLayout';
@@ -1107,34 +1108,30 @@ export default function Home() {
         input, textarea { -webkit-user-select: text; user-select: text; }
         img { -webkit-user-drag: none; }
         @media print { html, body { display: none !important; } }
-        #entryNameInput { width: 100%; box-sizing: border-box; padding: 13px 14px; margin-bottom: 14px; border-radius: 12px; border: 1px solid #27272a; background: rgba(9,9,11,.6); color: #f4f4f5; font-size: 15.5px; outline: none; text-align: center; font-family: inherit; transition: border-color .2s ease, box-shadow .2s ease; }
-                .ea-input { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; border: 1px solid #27272a; background: rgba(9,9,11,.6); color: #f4f4f5; font-size: 15px; outline: none; font-family: inherit; transition: border-color .2s ease, box-shadow .2s ease; }
-        .ea-input:focus { border-color: rgba(245,158,11,.7); box-shadow: 0 0 0 4px rgba(245,158,11,.12); }
-        #entryNameInput:focus { border-color: rgba(245,158,11,.7); box-shadow: 0 0 0 4px rgba(245,158,11,.12); }
-        #entryNameInput::placeholder, .ea-input::placeholder { color: #71717a; }
 
         #menuToggleBtn {
           position: fixed; top: 16px; right: 16px; z-index: 1100; width: 38px; height: 38px; border-radius: 50%;
-          background: rgba(24,24,27,.6); backdrop-filter: blur(10px); border: 1px solid rgba(63,63,70,.8); color: rgba(243,239,232,.8);
+          background: rgba(15, 16, 21, 0.65); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+          border: 1px solid rgba(255, 255, 255, 0.14); color: rgba(243,239,232,.88);
           display: flex; align-items: center; justify-content: center; cursor: pointer;
           transition: background .2s ease, border-color .2s ease;
         }
-        #menuToggleBtn:hover { background: rgba(255,255,255,.08); border-color: rgba(245,158,11,.35); }
+        #menuToggleBtn:hover { background: rgba(255,255,255,.1); border-color: rgba(245,158,11,.45); }
 
         #menuDropdown {
           position: fixed; top: 60px; right: 16px; z-index: 1100; width: 236px;
-          background: rgba(24,24,27,.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(14px);
-          border: 1px solid rgba(63,63,70,.7); border-radius: 14px; padding: 6px; box-shadow: 0 24px 50px -20px rgba(0,0,0,.8); color: #f4f4f5;
+          background: rgba(15, 16, 21, 0.86); backdrop-filter: blur(28px) saturate(145%); -webkit-backdrop-filter: blur(28px) saturate(145%);
+          border: 1px solid rgba(255, 255, 255, 0.11); border-radius: 18px; padding: 6px; box-shadow: 0 24px 50px -20px rgba(0,0,0,.85); color: #f4f4f5;
           opacity: 0; transform: translateY(-8px) scale(.97); pointer-events: none;
           transition: opacity .2s ease, transform .2s ease;
         }
         #menuDropdown.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
         .menu-item {
-          display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border-radius: 8px;
+          display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border-radius: 11px;
           background: none; border: none; color: #e9e3d8; font-size: 13px; text-align: right; text-decoration: none;
           cursor: pointer; transition: background .15s ease;
         }
-        .menu-item:hover { background: rgba(255,255,255,.06); }
+        .menu-item:hover { background: rgba(255,255,255,.07); }
         .menu-item svg { flex-shrink: 0; color: #f59e0b; }
         .menu-sep { height: 1px; background: rgba(255,255,255,.08); margin: 5px 4px; }
         .menu-static { padding: 8px 12px; font-size: 11px; color: #7d7568; line-height: 1.7; }
@@ -1145,8 +1142,9 @@ export default function Home() {
         .set-row b { color: #f59e0b; font-variant-numeric: tabular-nums; }
         #presencePanel, #creditsPanel, #settingsPanel {
           position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(.95); z-index: 1300;
-          width: min(88vw, 320px); background: rgba(24,24,27,.94); backdrop-filter: blur(18px);
-          border: 1px solid rgba(245,158,11,.3); border-radius: 18px; padding: 24px; color: #f4f4f5;
+          width: min(88vw, 320px); background: rgba(15, 16, 21, 0.88); backdrop-filter: blur(32px) saturate(145%); -webkit-backdrop-filter: blur(32px) saturate(145%);
+          border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 24px; padding: 24px; color: #f4f4f5;
+          box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
           opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease; text-align: center;
         }
         #presencePanel.open, #creditsPanel.open, #settingsPanel.open { opacity: 1; transform: translate(-50%, -50%) scale(1); pointer-events: auto; }
@@ -1155,22 +1153,74 @@ export default function Home() {
           color: #f4f4f5; border-radius: 20px; cursor: pointer; font-size: 12.5px;
         }
 
-        .ent-head { direction: ltr; padding-right: 72px !important; position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px clamp(16px, 4vw, 40px); border-bottom: 1px solid rgba(39,39,42,.8); background: rgba(9,9,11,.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .ent-head {
+          direction: ltr;
+          padding-right: 72px !important;
+          position: relative;
+          z-index: 2;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding: 16px clamp(16px, 4vw, 40px);
+          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+          background: rgba(15, 16, 21, 0.52);
+          backdrop-filter: blur(24px) saturate(140%);
+          -webkit-backdrop-filter: blur(24px) saturate(140%);
+        }
         .ent-brand div:last-child { direction: rtl; text-align: right; }
         .ent-brand { direction: ltr; display: flex; align-items: center; gap: 12px; }
         .ent-brand-ic { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 10px 20px -5px rgba(245,158,11,.35); }
         .ent-brand b { display: block; font-size: 14.5px; font-weight: 700; }
         .ent-brand span { font-size: 11.5px; color: #a1a1aa; }
-        .ent-admin { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 11px; background: #18181b; border: 1px solid #27272a; color: #d4d4d8; font-size: 12.5px; font-weight: 600; text-decoration: none; transition: background .2s, border-color .2s, color .2s; }
-        .ent-admin:hover { background: #27272a; border-color: #3f3f46; color: #fff; }
+        .ent-admin {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 8px 14px;
+          border-radius: 12px;
+          background: rgba(255, 255, 255, 0.06);
+          border: 1px solid rgba(255, 255, 255, 0.11);
+          color: #e4e4e7;
+          font-size: 12.5px;
+          font-weight: 600;
+          text-decoration: none;
+          transition: background .2s, border-color .2s, color .2s;
+        }
+        .ent-admin:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.22); color: #fff; }
         .ent-admin svg { color: #f59e0b; }
         .ent-main { position: relative; z-index: 2; flex: 1; width: 100%; max-width: 720px; margin: 0 auto; padding: 40px 20px 28px; display: flex; flex-direction: column; align-items: center; text-align: center; }
         .ent-h1 { font-size: clamp(1.8rem, 6.4vw, 2.8rem); line-height: 1.35; margin: 22px 0 6px; }
-        .ent-desc { color: #a1a1aa; font-size: 14.5px; line-height: 1.9; max-width: 480px; margin: 14px 0 28px; }
-        .ent-card { width: 100%; max-width: 520px; padding: 22px 22px 20px; text-align: right; }
-        .ent-notice { color: #fbbf24; background: rgba(245,158,11,.1); border: 1px solid rgba(245,158,11,.25); border-radius: 10px; padding: 9px 12px; font-size: 13px; margin-bottom: 14px; }
-        .ent-foot { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; padding: 18px 16px 22px; border-top: 1px solid #18181b; color: #71717a; font-size: 12px; background: rgba(9,9,11,.85); }
-        .ent-foot b { color: #d4d4d8; font-weight: 600; }
+        .ent-desc { color: #d4d4d8; font-size: 14.5px; line-height: 1.9; max-width: 480px; margin: 14px 0 28px; }
+        .ent-card {
+          width: 100%;
+          max-width: 520px;
+          padding: 24px 24px 22px;
+          text-align: right;
+          background: rgba(15, 16, 21, 0.68);
+          backdrop-filter: blur(42px) saturate(145%);
+          -webkit-backdrop-filter: blur(42px) saturate(145%);
+          border: 1px solid rgba(255, 255, 255, 0.11);
+          border-radius: 26px;
+          box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
+        }
+        .ent-notice { color: #fbbf24; background: rgba(245,158,11,.12); border: 1px solid rgba(245,158,11,.28); border-radius: 12px; padding: 9px 12px; font-size: 13px; margin-bottom: 14px; }
+        .ent-foot {
+          position: relative;
+          z-index: 2;
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 8px 22px;
+          padding: 18px 16px 22px;
+          border-top: 1px solid rgba(255, 255, 255, 0.08);
+          color: #a1a1aa;
+          font-size: 12px;
+          background: rgba(15, 16, 21, 0.6);
+          backdrop-filter: blur(20px);
+          -webkit-backdrop-filter: blur(20px);
+        }
+        .ent-foot b { color: #f4f4f5; font-weight: 600; }
         .entry-aperture { animation: aperture-spin 26s linear infinite; }
         @keyframes aperture-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
       `}</style>
@@ -1245,7 +1295,7 @@ export default function Home() {
       <div id="canvasHost" style={{ position: 'fixed', inset: 0, touchAction: 'none' }}></div>
 
       <div id="entryOverlay" dir="rtl" style={{ position: 'fixed', inset: 0, zIndex: 1000, overflowY: 'auto', overflowX: 'hidden', background: '#09090b', display: 'flex', flexDirection: 'column', color: '#f4f4f5' }}>
-        <div className="gx-bg"><div className="gx-grid" /></div>
+        <PrismBackdrop active={!chatEnabled} />
 
         <header className="ent-head">
           <div className="ent-brand">
@@ -1271,7 +1321,7 @@ export default function Home() {
           <div className="gx-eyebrow gx-rise gx-d2">TAIF&nbsp;PHOTOGRAPHY&nbsp;GALLERY</div>
           <p className="ent-desc gx-rise gx-d3">مساحة بصرية تفاعلية بتقنية ثلاثية الأبعاد، تُجسّد إبداعات التصوير الفوتوغرافي بالتعاون مع جمعية الثقافة والفنون بالطائف؛ لنأخذك في جولة رقمية غامرة تدمج بين أصالة الفن وأحدث تقنيات الويب.</p>
 
-          <div className="gx-glass ent-card gx-rise gx-d4">
+          <div className="ent-card gx-rise gx-d4">
             {sessionNotice && <div className="ent-notice">{sessionNotice}</div>}
             <EntryAuth visitorName={visitorName} setVisitorName={setVisitorName} onGuestEnter={handleEnter} entering={entering} onAuthed={handleMemberAuthed} />
           </div>
